@@ -1,0 +1,33 @@
+/* Styling for the dynamic list in submissions.html */
+#list {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.submission-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 6px solid #3498db; /* Blue accent bar */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+.submission-card:hover {
+    transform: scale(1.01);
+}
+
+.submission-card strong {
+    color: #2c3e50;
+    font-size: 1.1rem;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.submission-card p {
+    margin: 0;
+    color: #666;
+    font-style: italic;
+}

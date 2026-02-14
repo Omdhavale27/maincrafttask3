@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style1.css">
+    <title>Form Submissions</title>
+    <style>
+        .submission-card {
+            border-left: 5px solid #3498db;
+            background: #f9f9f9;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="contact.html">Back to Contact</a>
+    </nav>
+
+    <div class="container">
+        <h1>All Submissions</h1>
+        <div id="list"></div> </div>
+
+    <script>
+        // Retrieve and display data [cite: 46, 49]
+        const submissions = JSON.parse(localStorage.getItem("contacts")) || [];
+        const listContainer = document.getElementById("list");
+
+        if (submissions.length === 0) {
+            listContainer.innerHTML = "<p>No submissions found.</p>";
+        } else {
+            submissions.forEach(s => {
+                listContainer.innerHTML += `
+                    <div class="submission-card">
+                        <p><strong>Name:</strong> ${s.name}</p>
+                        <p><strong>Email:</strong> ${s.email}</p>
+                        <p><strong>Message:</strong> ${s.message}</p>
+                    </div>`; [cite: 50]
+            });
+        }
+    </script>
+</body>
+</html>
